@@ -142,7 +142,8 @@ Always run `lake` / `lean` from inside `~/new_project` so the pinned 4.36.0 tool
 ├── setup/                    ← this folder (server setup docs)
 ├── lessons/                  ← lesson copies only
 │   ├── lesson-1/
-│   └── lesson-2/
+│   ├── lesson-2/
+│   └── lesson-3/
 ├── doc/                      ← reference PDFs (do not overwrite)
 └── new-doc/                  ← future rebuilt PDFs only
 ```
