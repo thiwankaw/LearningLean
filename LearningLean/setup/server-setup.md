@@ -115,6 +115,9 @@ Always run `lake` / `lean` from inside `~/new_project` so the pinned 4.36.0 tool
 ├── lesson-2/
 └── lesson-3/
 
+# Also on remote (same docs, in git):
+# /home/thiwanka/new_project/LearningLean/setup/
+
 # Local working folder
 /Users/thiwanka/learn/lean-code/
 ├── setup/                    ← this folder (server setup docs)
