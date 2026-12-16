@@ -4,6 +4,8 @@ How to set up your **Mac development machine** with VS Code and connect to the L
 
 Related: [`server-setup.md`](server-setup.md) (toolchain, power off, git identity).
 
+**Two-way sync:** this file (and the rest of `setup/`) is mirrored locally and on the Lean server. Edit either copy → **immediately** sync the other (`sync-setup.sh` or see [`server-setup.md`](server-setup.md)).
+
 ---
 
 ## What runs where

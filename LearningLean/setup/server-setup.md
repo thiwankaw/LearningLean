@@ -6,6 +6,25 @@ Setup notes only (not lesson content). Lessons live under `lessons/` locally and
 
 **Living document (always update — no reminder needed):** update when the server, toolchain, VS Code setup, project layout, or sync workflow changes.
 
+**Two-way sync (immediate):** `setup/` lives in two places and must stay identical. After **any** edit on either side, sync to the other **right away** (do not wait to be asked):
+
+| Side | Path |
+|------|------|
+| Local | `/Users/thiwanka/learn/lean-code/setup/` |
+| Remote | `/home/thiwanka/new_project/LearningLean/setup/` |
+
+```bash
+# local → remote
+rsync -avz /Users/thiwanka/learn/lean-code/setup/ \
+  thiwanka@10.10.10.97:/home/thiwanka/new_project/LearningLean/setup/
+
+# remote → local
+rsync -avz thiwanka@10.10.10.97:/home/thiwanka/new_project/LearningLean/setup/ \
+  /Users/thiwanka/learn/lean-code/setup/
+```
+
+Or: `bash /Users/thiwanka/learn/lean-code/setup/sync-setup.sh to-remote` / `to-local`.
+
 ---
 
 ## Machines
