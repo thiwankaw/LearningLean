@@ -33,7 +33,7 @@ Or: `bash /Users/thiwanka/learn/lean-code/setup/sync-setup.sh to-remote` / `to-l
 |------|---------|
 | **Server** | Ubuntu 24.04 at `10.10.10.97` |
 | **SSH user** | `thiwanka` (non-root; SSH from this Mac is key-based / no password prompt) |
-| **Client** | macOS + VS Code (or Cursor with Remote SSH) |
+| **Client** | macOS + VS Code |
 
 **Server notes**
 - `git` / `curl` were installed as root; **`elan` / Lean toolchains** are under `/home/thiwanka/.elan` for user `thiwanka`

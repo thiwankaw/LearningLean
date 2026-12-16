@@ -21,7 +21,7 @@ You edit and see the Infoview in VS Code on the Mac; Lean itself runs **on the s
 
 ## 1. Prerequisites on the Mac
 
-1. **VS Code** installed (or Cursor with Remote SSH — same idea).
+1. **VS Code** installed.
 2. Network reachability to the lab host:
    ```bash
    ping -c 2 10.10.10.97
