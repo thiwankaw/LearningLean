@@ -55,8 +55,8 @@ Aligned with what `.97` uses for Lean lessons:
 | `git` | installed | **OK** (`1:2.43.0-1ubuntu7.5`) |
 | `curl` | installed | **OK** (`8.5.0-2ubuntu10.17`) |
 | `elan` | 4.5.0 under `~/.elan` | **OK** (`elan 4.5.0`); PATH in `~/.bashrc` / `~/.profile` |
-| Lean toolchain | `leanprover/lean4:v4.36.0` | **In progress / incomplete** — default set to v4.36.0; binaries not ready yet (`elan toolchain install` may still be running) |
-| Lake | 5.0.0 (with Lean 4.36.0) | **Blocked** until toolchain install finishes |
+| Lean toolchain | `leanprover/lean4:v4.36.0` | **OK** (installed ~3.1G under `~/.elan/toolchains/…v4.36.0`) |
+| Lake | 5.0.0 (with Lean 4.36.0) | **OK** |
 | Project `~/new_project` | Lake + Mathlib + `LearningLean/` lessons | **Empty dir only** — not copied from `.97` yet |
 | Mathlib `.lake` cache | `lake exe cache get` | **Not done** — note **low RAM (3.7 GiB)**; prefer cache from `.97` or expect slow/OOM risk |
 
