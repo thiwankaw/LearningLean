@@ -3,7 +3,8 @@
 Setup notes only (not lesson content). Lessons live under `lessons/` locally and `LearningLean/lesson-N/` on the remote.
 
 **VS Code on the Mac ↔ this server:** see [`vscode-remote-lean.md`](vscode-remote-lean.md).  
-**Lab host OS/kernel compare (97 vs 114):** see [`lab-hosts-os-kernel.md`](lab-hosts-os-kernel.md).
+**Lab host OS/kernel compare (97 vs 114):** see [`lab-hosts-os-kernel.md`](lab-hosts-os-kernel.md).  
+**Second lab host `10.10.10.114`:** see [`server-setup-114.md`](server-setup-114.md).
 
 **Living document (always update — no reminder needed):** update when the server, toolchain, VS Code setup, project layout, or sync workflow changes.
 

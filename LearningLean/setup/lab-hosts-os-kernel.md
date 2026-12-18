@@ -47,4 +47,9 @@ hostnamectl
 ## Related
 
 - Lean lab server notes: [`server-setup.md`](server-setup.md) (primarily `10.10.10.97`)
+- Host `10.10.10.114` setup: [`server-setup-114.md`](server-setup-114.md)
 - VS Code remote: [`vscode-remote-lean.md`](vscode-remote-lean.md)
+
+## Sudo / Keychain
+Same `thiwanka` sudo password on both hosts. Stored in macOS Keychain as `lean-lab-10.10.10.97-sudo` and `lean-lab-10.10.10.114-sudo` (not in markdown).
+
