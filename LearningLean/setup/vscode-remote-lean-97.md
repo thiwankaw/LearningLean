@@ -2,9 +2,12 @@
 
 How to set up your **Mac development machine** with VS Code and connect to the Lean project on the lab server `10.10.10.97`.
 
-Related: [`server-setup.md`](server-setup.md) (toolchain, power off, git identity).
+**Note:** Day-to-day primary host is **`.114`** — see [`lab-primary-host.md`](lab-primary-host.md). Use `.97` as secondary / when you sync from 114 or need more RAM for Mathlib.
 
-**Two-way sync:** this file (and the rest of `setup/`) is mirrored locally and on the Lean server. Edit either copy → **immediately** sync the other (`sync-setup.sh` or see [`server-setup.md`](server-setup.md)).
+Related: [`server-setup-97.md`](server-setup-97.md) (toolchain, power off, git identity).  
+For host **`10.10.10.114`:** see [`vscode-remote-lean-114.md`](vscode-remote-lean-114.md).
+
+**Two-way sync:** usual edits live on `.114` via `sync-setup-114.sh`. Refresh `.97` with `sync-setup-97.sh` when you want 97 updated.
 
 ---
 
@@ -146,4 +149,4 @@ set_option linter.style.whitespace false
 ## 8. Disconnect / shut down
 
 - Close the remote VS Code window when done editing (optional).
-- To **power off** the lab host, see [`server-setup.md`](server-setup.md) (Keychain; do not store passwords in markdown).
+- To **power off** the lab host, see [`server-setup-97.md`](server-setup-97.md) (Keychain; do not store passwords in markdown).

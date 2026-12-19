@@ -1,10 +1,19 @@
 # Lean lab server — 10.10.10.114
 
-Setup notes for host **`10.10.10.114`** (CAKE POS V3).  
-Primary Lean lesson host remains **`10.10.10.97`** — see [`server-setup.md`](server-setup.md).  
+Setup notes for host **`10.10.10.114`** (CAKE POS V3) — **primary day-to-day Lean host** (see [`lab-primary-host.md`](lab-primary-host.md)).  
+Secondary: **`10.10.10.97`** — [`server-setup-97.md`](server-setup-97.md).  
 OS/kernel compare: [`lab-hosts-os-kernel.md`](lab-hosts-os-kernel.md).
 
-**Living document:** update when this host’s toolchain, project, or resources change. Keep local ↔ `10.10.10.97` `LearningLean/setup/` in sync via `sync-setup.sh`.
+**Living document:** update when this host’s toolchain, project, or resources change.
+
+**Two-way setup sync (`.114`):** after any edit to `setup/`, sync this host with:
+
+```bash
+bash /Users/thiwanka/learn/lean-code/setup/sync-setup-114.sh to-remote   # local → 114
+bash /Users/thiwanka/learn/lean-code/setup/sync-setup-114.sh to-local    # 114 → local
+```
+
+(`.97` uses `sync-setup-97.sh`. Prefer keeping local as source of truth, then push to both hosts.)
 
 ---
 
@@ -57,8 +66,8 @@ Aligned with what `.97` uses for Lean lessons:
 | `elan` | 4.5.0 under `~/.elan` | **OK** (`elan 4.5.0`); PATH in `~/.bashrc` / `~/.profile` |
 | Lean toolchain | `leanprover/lean4:v4.36.0` | **OK** (installed ~3.1G under `~/.elan/toolchains/…v4.36.0`) |
 | Lake | 5.0.0 (with Lean 4.36.0) | **OK** |
-| Project `~/new_project` | Lake + Mathlib + `LearningLean/` lessons | **Empty dir only** — not copied from `.97` yet |
-| Mathlib `.lake` cache | `lake exe cache get` | **Not done** — note **low RAM (3.7 GiB)**; prefer cache from `.97` or expect slow/OOM risk |
+| Project `~/new_project` | Lake + Mathlib + `LearningLean/` lessons | **OK** — rsynced from `.97` (lessons 1–3 + `setup/`) |
+| Mathlib `.lake` cache | present under `~/new_project/.lake` | **OK** (~7.4G rsynced from `.97`); host still has only **~3.7 GiB RAM** — expect slower Lean/Infoview than `.97` |
 
 ### Finish toolchain (if Lean missing)
 
@@ -71,41 +80,25 @@ lean --version    # expect 4.36.0
 lake --version
 ```
 
-### Bring over the lesson project from `.97`
+### Project copy (done)
 
-Do **not** copy `.lake` unless disk/RAM allow (~multi‑GB):
+`~/new_project` was **rsynced from `.97` → `.114`** (includes `.lake` ~7.4G). Verified: `lean-toolchain` = `v4.36.0`, `LearningLean/lesson-{1,2,3}`, and `lake env lean LearningLean/lesson-3/starter.lean` runs (only expected `sorry` warnings).
+
+To refresh later from `.97`:
 
 ```bash
-# from Mac (example)
-rsync -avz --exclude '.lake' --exclude '.git' \
-  thiwanka@10.10.10.97:/home/thiwanka/new_project/ \
+rsync -avz thiwanka@10.10.10.97:/home/thiwanka/new_project/ \
   thiwanka@10.10.10.114:/home/thiwanka/new_project/
-
-# then on 114:
-ssh thiwanka@10.10.10.114
-export PATH="$HOME/.elan/bin:$PATH"
-cd ~/new_project
-# optional / heavy: lake exe cache get
 ```
-
-Or clone from GitHub once push auth works: `thiwankaw/LearningLean`.
 
 ---
 
 ## VS Code
 
-Same flow as [`vscode-remote-lean.md`](vscode-remote-lean.md), but connect to **`thiwanka@10.10.10.114`** and open `/home/thiwanka/new_project` once the project exists.
+Full walkthrough for this host: [`vscode-remote-lean-114.md`](vscode-remote-lean-114.md).
 
-- Local: **Remote - SSH**
-- On remote: **Lean 4** (`leanprover.lean4`) installed **on the SSH host**
-
-Optional `~/.ssh/config`:
-
-```
-Host lean-114
-  HostName 10.10.10.114
-  User thiwanka
-```
+- Connect to **`thiwanka@10.10.10.114`**, open `/home/thiwanka/new_project`
+- Local: **Remote - SSH**; on remote: **Lean 4** installed **on SSH host 114**
 
 ---
 
@@ -136,6 +129,6 @@ free -h
 
 ## Related
 
-- Primary Lean host (`.97`): [`server-setup.md`](server-setup.md)
-- VS Code guide: [`vscode-remote-lean.md`](vscode-remote-lean.md)
+- Primary Lean host (`.97`): [`server-setup-97.md`](server-setup-97.md)
+- VS Code guide: [`vscode-remote-lean-97.md`](vscode-remote-lean-97.md)
 - OS/kernel table: [`lab-hosts-os-kernel.md`](lab-hosts-os-kernel.md)

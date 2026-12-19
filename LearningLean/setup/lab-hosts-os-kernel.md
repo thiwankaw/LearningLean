@@ -21,6 +21,34 @@ Compared on **2026-12-18** via SSH as `thiwanka`.
 
 ---
 
+## Debian / Ubuntu packages
+
+Compared on **2026-12-18** with `dpkg-query -W` (installed package **names** only).
+
+| | **10.10.10.97** | **10.10.10.114** |
+|--|-----------------|------------------|
+| **Installed packages (`ii`)** | **698** | **698** |
+| **Set difference** | — | **none** (identical package name sets) |
+| **Meta packages** | `ubuntu-minimal`, `ubuntu-server`, `ubuntu-standard` (1.539.2) | same |
+
+```bash
+# how counted / compared
+dpkg -l | grep -c '^ii'
+dpkg-query -W -f='${Package}\n' | sort > /tmp/pkgs-$HOST.txt
+comm -23 pkgs-97.txt pkgs-114.txt   # only on 97
+comm -13 pkgs-97.txt pkgs-114.txt   # only on 114
+```
+
+### Critical missing on 114?
+
+**No.** Relative to `.97`, `.114` is not missing any Debian packages — the sets match.
+
+Lean day-to-day deps that matter (`curl`, `git`, `ca-certificates`, `xz-utils`, `python3`, `rsync`, `openssh-server`) are present on **both**. Lean/elan themselves are user installs under `~/.elan`, not apt packages.
+
+**Same gap on both hosts (not 114-specific):** no apt `build-essential` / `gcc` / `g++` / `make` / `unzip`. Not required for normal Lean 4 + Lake + Mathlib via elan; install only if you need native C builds or unzipping archives outside Lake.
+
+---
+
 ## CPU
 
 | | **10.10.10.97** | **10.10.10.114** |
@@ -80,7 +108,7 @@ Compared on **2026-12-18** via SSH as `thiwanka`.
 | CPU | **No** | N150 (newer) vs Celeron J1900 (older/slower) |
 | RAM | **No** | ~7.5 GiB vs ~3.7 GiB |
 | Disk | **No** | ~119 G NVMe / ~115 G root vs ~60 G Kingston / ~28 G root |
-| Role fit | — | Prefer **`.97`** for Lean+Mathlib; **`.114`** is a POS box with tighter resources |
+| Role fit | — | **Day-to-day primary: `.114`** (see [`lab-primary-host.md`](lab-primary-host.md)). **`.97`** has more RAM/CPU — better for heavy Mathlib; sync from 114 when needed |
 
 ---
 
@@ -104,9 +132,11 @@ lsblk -o NAME,SIZE,TYPE,MOUNTPOINT,MODEL
 
 ## Related
 
-- Lean lab server notes: [`server-setup.md`](server-setup.md) (primarily `10.10.10.97`)
+- Primary host preference: [`lab-primary-host.md`](lab-primary-host.md) (**.114** day-to-day; sync to **.97** later)
 - Host `10.10.10.114` setup: [`server-setup-114.md`](server-setup-114.md)
-- VS Code remote: [`vscode-remote-lean.md`](vscode-remote-lean.md)
+- Host `10.10.10.97` setup: [`server-setup-97.md`](server-setup-97.md)
+- VS Code remote (`.114`): [`vscode-remote-lean-114.md`](vscode-remote-lean-114.md)
+- VS Code remote (`.97`): [`vscode-remote-lean-97.md`](vscode-remote-lean-97.md)
 
 ## Sudo / Keychain
 

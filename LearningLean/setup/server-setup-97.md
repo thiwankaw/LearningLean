@@ -2,9 +2,11 @@
 
 Setup notes only (not lesson content). Lessons live under `lessons/` locally and `LearningLean/lesson-N/` on the remote.
 
-**VS Code on the Mac ↔ this server:** see [`vscode-remote-lean.md`](vscode-remote-lean.md).  
+**Role:** secondary host — day-to-day Lean is on **`.114`** ([`lab-primary-host.md`](lab-primary-host.md)). Sync here from 114/local when you want 97 updated.
+
+**VS Code on the Mac ↔ this server:** see [`vscode-remote-lean-97.md`](vscode-remote-lean-97.md).  
 **Lab host OS/kernel compare (97 vs 114):** see [`lab-hosts-os-kernel.md`](lab-hosts-os-kernel.md).  
-**Second lab host `10.10.10.114`:** see [`server-setup-114.md`](server-setup-114.md).
+**Primary lab host `10.10.10.114`:** see [`server-setup-114.md`](server-setup-114.md).
 
 **Living document (always update — no reminder needed):** update when the server, toolchain, VS Code setup, project layout, or sync workflow changes.
 
@@ -25,7 +27,8 @@ rsync -avz thiwanka@10.10.10.97:/home/thiwanka/new_project/LearningLean/setup/ \
   /Users/thiwanka/learn/lean-code/setup/
 ```
 
-Or: `bash /Users/thiwanka/learn/lean-code/setup/sync-setup.sh to-remote` / `to-local`.
+Or: `bash /Users/thiwanka/learn/lean-code/setup/sync-setup-97.sh to-remote` / `to-local`.  
+For **10.10.10.114**: `sync-setup-114.sh` (same usage).
 
 ---
 
@@ -76,7 +79,7 @@ unset PW
 
 ## VS Code
 
-Full walkthrough: [`vscode-remote-lean.md`](vscode-remote-lean.md).
+Full walkthrough: [`vscode-remote-lean-97.md`](vscode-remote-lean-97.md).
 
 - Extension (local): **Remote - SSH**
 - Extension (on remote host): **Lean 4** (`leanprover.lean4`)
@@ -164,6 +167,6 @@ rsync -avz thiwanka@10.10.10.97:/home/thiwanka/new_project/LearningLean/lesson-3
 
 ## Related files
 
-- VS Code ↔ server: [`vscode-remote-lean.md`](vscode-remote-lean.md)
+- VS Code ↔ server: [`vscode-remote-lean-97.md`](vscode-remote-lean-97.md)
 - Learning notes (concepts): `lean_4_study_guide.md` at repo root
 - Per-lesson notes: `lessons/lesson-N/study-guide.md`
