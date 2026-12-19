@@ -6,7 +6,7 @@ Setup notes only (not lesson content). Lessons live under `lessons/` locally and
 
 **VS Code on the Mac ↔ this server:** see [`vscode-remote-lean-97.md`](vscode-remote-lean-97.md).  
 **Lab host OS/kernel compare (97 vs 114):** see [`lab-hosts-os-kernel.md`](lab-hosts-os-kernel.md).  
-**Primary lab host `10.10.10.114`:** see [`server-setup-114.md`](server-setup-114.md).
+**Primary host (Starlink `192.168.1.193`, formerly `10.10.10.114`):** see [`server-setup-114.md`](server-setup-114.md).
 
 **Living document (always update — no reminder needed):** update when the server, toolchain, VS Code setup, project layout, or sync workflow changes.
 
@@ -28,7 +28,7 @@ rsync -avz thiwanka@10.10.10.97:/home/thiwanka/new_project/LearningLean/setup/ \
 ```
 
 Or: `bash /Users/thiwanka/learn/lean-code/setup/sync-setup-97.sh to-remote` / `to-local`.  
-For **10.10.10.114**: `sync-setup-114.sh` (same usage).
+For host 114 (`192.168.1.193`): `sync-setup-114.sh` (same usage).
 
 ---
 

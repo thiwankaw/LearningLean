@@ -5,7 +5,7 @@ How to set up your **Mac development machine** with VS Code and connect to the L
 **Note:** Day-to-day primary host is **`.114`** — see [`lab-primary-host.md`](lab-primary-host.md). Use `.97` as secondary / when you sync from 114 or need more RAM for Mathlib.
 
 Related: [`server-setup-97.md`](server-setup-97.md) (toolchain, power off, git identity).  
-For host **`10.10.10.114`:** see [`vscode-remote-lean-114.md`](vscode-remote-lean-114.md).
+For host **114** (now **`192.168.1.193`** on Starlink): see [`vscode-remote-lean-114.md`](vscode-remote-lean-114.md).
 
 **Two-way sync:** usual edits live on `.114` via `sync-setup-114.sh`. Refresh `.97` with `sync-setup-97.sh` when you want 97 updated.
 

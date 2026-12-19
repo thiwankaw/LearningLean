@@ -1,6 +1,8 @@
-# VS Code ↔ Lean Server (10.10.10.114)
+# VS Code ↔ Lean Server (host 114 / Starlink)
 
-How to set up your **Mac** with VS Code and connect to the Lean project on lab host **`10.10.10.114`** (CAKE POS V3).
+How to set up your **Mac** with VS Code and connect to the Lean project on host **114** (CAKE POS V3) at **`192.168.1.193`** (Starlink).
+
+**Former lab IP:** `10.10.10.114` — do not use while this box is on Starlink.
 
 **Primary day-to-day host (from 2026-12-18):** **`.114`** — see [`lab-primary-host.md`](lab-primary-host.md).  
 **Windows 10 client:** [`vscode-remote-lean-114-windows.md`](vscode-remote-lean-114-windows.md).  
@@ -16,7 +18,7 @@ Host setup: [`server-setup-114.md`](server-setup-114.md). Hardware compare: [`la
 | Machine | Role |
 |---------|------|
 | **Mac (this machine)** | VS Code UI, Remote-SSH client |
-| **`10.10.10.114` (Ubuntu)** | Lean 4, Lake, Mathlib cache, lesson `.lean` files |
+| **`192.168.1.193` (Ubuntu)** | Lean 4, Lake, Mathlib cache, lesson `.lean` files |
 
 You edit and see the Infoview in VS Code on the Mac; Lean itself runs **on `.114`**.
 
@@ -29,8 +31,8 @@ You edit and see the Infoview in VS Code on the Mac; Lean itself runs **on `.114
 1. **VS Code** installed.
 2. Network reachability:
    ```bash
-   ping -c 2 10.10.10.114
-   ssh thiwanka@10.10.10.114
+   ping -c 2 192.168.1.193
+   ssh thiwanka@192.168.1.193
    ```
 3. SSH works as user **`thiwanka`** (key-based from this Mac).
 
@@ -38,7 +40,7 @@ Optional SSH config (`~/.ssh/config`):
 
 ```
 Host lean-114
-  HostName 10.10.10.114
+  HostName 192.168.1.193
   User thiwanka
 ```
 
@@ -55,23 +57,23 @@ Then use host alias `lean-114` in VS Code / `ssh lean-114`.
 - **Lean 4** (`leanprover.lean4`)
 
 Install Lean 4 **on the SSH remote** `.114`, not only locally:
-1. Connect to `10.10.10.114` (next section).
+1. Connect to `192.168.1.193` (next section).
 2. Open Extensions.
-3. Choose **Install in SSH: 10.10.10.114** (wording may vary) for **Lean 4**.
+3. Choose **Install in SSH: 192.168.1.193** (wording may vary) for **Lean 4**.
 
 (Installing on `.97` does **not** automatically install on `.114` — each SSH host needs its own Lean 4 extension.)
 
 ---
 
-## 3. Connect to 10.10.10.114
+## 3. Connect to 192.168.1.193
 
 1. Ensure the server is **powered on**.
 2. In VS Code: **Remote-SSH: Connect to Host…**  
-   - Host: `thiwanka@10.10.10.114` (or `lean-114` if configured).
+   - Host: `thiwanka@192.168.1.193` (or `lean-114` if configured).
 3. A new window opens attached to the remote.
 4. **File → Open Folder…** →  
    `/home/thiwanka/new_project`
-5. Confirm the status bar shows something like **SSH: 10.10.10.114**.
+5. Confirm the status bar shows something like **SSH: 192.168.1.193**.
 
 Project layout (rsynced from `.97`):
 
@@ -129,8 +131,8 @@ set_option linter.style.whitespace false
 
 ## 6. Quick checklist
 
-- [ ] Server up (`ping 10.10.10.114`)
-- [ ] `ssh thiwanka@10.10.10.114` works
+- [ ] Server up (`ping 192.168.1.193`)
+- [ ] `ssh thiwanka@192.168.1.193` works
 - [ ] VS Code: Remote-SSH connected to **114**
 - [ ] Folder open: `/home/thiwanka/new_project`
 - [ ] Extension **Lean 4** installed **on remote 114**

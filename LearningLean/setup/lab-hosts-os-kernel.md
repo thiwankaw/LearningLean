@@ -108,7 +108,7 @@ Lean day-to-day deps that matter (`curl`, `git`, `ca-certificates`, `xz-utils`, 
 | CPU | **No** | N150 (newer) vs Celeron J1900 (older/slower) |
 | RAM | **No** | ~7.5 GiB vs ~3.7 GiB |
 | Disk | **No** | ~119 G NVMe / ~115 G root vs ~60 G Kingston / ~28 G root |
-| Role fit | — | **Day-to-day primary: `.114`** (see [`lab-primary-host.md`](lab-primary-host.md)). **`.97`** has more RAM/CPU — better for heavy Mathlib; sync from 114 when needed |
+| Role fit | — | **Day-to-day primary: host 114** now at **`192.168.1.193`** on Starlink (formerly `10.10.10.114`; see [`lab-primary-host.md`](lab-primary-host.md)). **`.97`** has more RAM/CPU — better for heavy Mathlib when it is back |
 
 ---
 
@@ -132,8 +132,8 @@ lsblk -o NAME,SIZE,TYPE,MOUNTPOINT,MODEL
 
 ## Related
 
-- Primary host preference: [`lab-primary-host.md`](lab-primary-host.md) (**.114** day-to-day; sync to **.97** later)
-- Host `10.10.10.114` setup: [`server-setup-114.md`](server-setup-114.md)
+- Primary host preference: [`lab-primary-host.md`](lab-primary-host.md) (**`192.168.1.193`** day-to-day; sync to **.97** later)
+- Host 114 setup (current IP `192.168.1.193`): [`server-setup-114.md`](server-setup-114.md)
 - Host `10.10.10.97` setup: [`server-setup-97.md`](server-setup-97.md)
 - VS Code remote (`.114`): [`vscode-remote-lean-114.md`](vscode-remote-lean-114.md)
 - VS Code remote (`.97`): [`vscode-remote-lean-97.md`](vscode-remote-lean-97.md)

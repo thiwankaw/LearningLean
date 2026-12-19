@@ -1,19 +1,25 @@
-# Lean lab server — 10.10.10.114
+# Lean lab server — host “114” (Starlink)
 
-Setup notes for host **`10.10.10.114`** (CAKE POS V3) — **primary day-to-day Lean host** (see [`lab-primary-host.md`](lab-primary-host.md)).  
+Setup notes for the CAKE POS V3 box (nicknamed **114**) — **primary day-to-day Lean host** (see [`lab-primary-host.md`](lab-primary-host.md)).
+
+| Network | Address |
+|---------|---------|
+| **Current (Starlink, from 2026-12-19)** | **`192.168.1.193`** |
+| Former lab LAN | `10.10.10.114` (do not use while on Starlink) |
+
 Secondary: **`10.10.10.97`** — [`server-setup-97.md`](server-setup-97.md).  
 OS/kernel compare: [`lab-hosts-os-kernel.md`](lab-hosts-os-kernel.md).
 
-**Living document:** update when this host’s toolchain, project, or resources change.
+**Living document:** update when this host’s IP, toolchain, project, or resources change.
 
-**Two-way setup sync (`.114`):** after any edit to `setup/`, sync this host with:
+**Two-way setup sync:** after any edit to `setup/`, sync this host with:
 
 ```bash
-bash /Users/thiwanka/learn/lean-code/setup/sync-setup-114.sh to-remote   # local → 114
-bash /Users/thiwanka/learn/lean-code/setup/sync-setup-114.sh to-local    # 114 → local
+bash /Users/thiwanka/learn/lean-code/setup/sync-setup-114.sh to-remote   # local → host
+bash /Users/thiwanka/learn/lean-code/setup/sync-setup-114.sh to-local    # host → local
 ```
 
-(`.97` uses `sync-setup-97.sh`. Prefer keeping local as source of truth, then push to both hosts.)
+(`.97` uses `sync-setup-97.sh`. Prefer keeping local as source of truth.)
 
 ---
 
@@ -21,7 +27,8 @@ bash /Users/thiwanka/learn/lean-code/setup/sync-setup-114.sh to-local    # 114 �
 
 | Item | Value |
 |------|--------|
-| **IP** | `10.10.10.114` |
+| **IP (current)** | **`192.168.1.193`** (Starlink) |
+| **IP (former)** | `10.10.10.114` (lab `10.10.10.x`) |
 | **OS** | Ubuntu 24.04.5 LTS (Noble) — same as `.97` |
 | **Kernel** | `6.8.0-155-generic` — same as `.97` |
 | **Arch** | `x86_64` |
@@ -33,10 +40,10 @@ bash /Users/thiwanka/learn/lean-code/setup/sync-setup-114.sh to-local    # 114 �
 | **Disk /** | ~28 GiB LV (check with `df -h /`) |
 
 ```bash
-ssh thiwanka@10.10.10.114
+ssh thiwanka@192.168.1.193
 ```
 
-`root@10.10.10.114` SSH from this Mac is **not** key-authorized; use `thiwanka` + sudo.
+`root@…` SSH from this Mac is **not** key-authorized; use `thiwanka` + sudo.
 
 ---
 
@@ -44,12 +51,12 @@ ssh thiwanka@10.10.10.114
 
 Password is in **macOS Keychain** (not in markdown). Same lab password as `.97`.
 
-- Keychain service: `lean-lab-10.10.10.114-sudo`
+- Keychain service: `lean-lab-10.10.10.114-sudo` (name kept; machine is the same box)
 - Account: `thiwanka`
 
 ```bash
 PW=$(security find-generic-password -a thiwanka -s lean-lab-10.10.10.114-sudo -w)
-ssh thiwanka@10.10.10.114 "echo \"$PW\" | sudo -S shutdown -h now"
+ssh thiwanka@192.168.1.193 "echo \"$PW\" | sudo -S shutdown -h now"
 unset PW
 ```
 
@@ -72,7 +79,7 @@ Aligned with what `.97` uses for Lean lessons:
 ### Finish toolchain (if Lean missing)
 
 ```bash
-ssh thiwanka@10.10.10.114
+ssh thiwanka@192.168.1.193
 export PATH="$HOME/.elan/bin:$PATH"
 elan default leanprover/lean4:v4.36.0
 elan toolchain install leanprover/lean4:v4.36.0
@@ -88,7 +95,7 @@ To refresh later from `.97`:
 
 ```bash
 rsync -avz thiwanka@10.10.10.97:/home/thiwanka/new_project/ \
-  thiwanka@10.10.10.114:/home/thiwanka/new_project/
+  thiwanka@192.168.1.193:/home/thiwanka/new_project/
 ```
 
 ---
@@ -97,7 +104,7 @@ rsync -avz thiwanka@10.10.10.97:/home/thiwanka/new_project/ \
 
 Full walkthrough for this host: [`vscode-remote-lean-114.md`](vscode-remote-lean-114.md).
 
-- Connect to **`thiwanka@10.10.10.114`**, open `/home/thiwanka/new_project`
+- Connect to **`thiwanka@192.168.1.193`**, open `/home/thiwanka/new_project`
 - Local: **Remote - SSH**; on remote: **Lean 4** installed **on SSH host 114**
 
 ---
@@ -116,7 +123,7 @@ Ensure project `.gitignore` contains `/.lake` before committing.
 ## Quick checks
 
 ```bash
-ssh thiwanka@10.10.10.114
+ssh thiwanka@192.168.1.193
 export PATH="$HOME/.elan/bin:$PATH"
 elan --version
 lean --version

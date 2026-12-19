@@ -5,7 +5,7 @@
 #   ./sync-setup-97.sh to-local    # 10.10.10.97 → local
 #   ./sync-setup-97.sh             # default: to-remote
 #
-# Companion: sync-setup-114.sh targets 10.10.10.114
+# Companion: sync-setup-114.sh targets host 114 at 192.168.1.193 (Starlink)
 
 set -euo pipefail
 
