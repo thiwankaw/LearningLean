@@ -2,8 +2,6 @@
 
 How to set up a **Windows 10 PC** with VS Code and connect to the Lean project on host **114** at **`192.168.1.193`** (Starlink).
 
-**Former lab IP:** `10.10.10.114` — do not use while this box is on Starlink.
-
 **Primary host:** **`.114`** — see [`lab-primary-host.md`](lab-primary-host.md).  
 Mac version of this guide: [`vscode-remote-lean-114.md`](vscode-remote-lean-114.md).  
 Host setup: [`server-setup-114.md`](server-setup-114.md).
