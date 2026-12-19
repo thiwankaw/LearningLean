@@ -1,6 +1,6 @@
 # Lab primary host preference
 
-**Updated:** 2026-12-18
+**Updated:** 2026-12-19
 
 | Role | Host | Notes |
 |------|------|--------|
